@@ -1,7 +1,7 @@
 
 {
   "id": "./",
-  "name": "Madrasah-KU – MTs Al Ittihadiyah 02",
+  "name": "Madrasah-KU - MTs Al Ittihadiyah 02",
   "short_name": "Madrasah-KU",
   "description": "Aplikasi layanan MTs Al Ittihadiyah 02",
   "start_url": "./index.html",
@@ -10,6 +10,12 @@
   "orientation": "portrait",
   "background_color": "#064e3b",
   "theme_color": "#064e3b",
+  "lang": "id",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
