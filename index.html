@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#064e3b">
+  <meta name="application-name" content="Madrasah-KU">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>Madrasah-KU</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#064e3b;overflow:hidden;font-family:system-ui,sans-serif}
+    #app{position:fixed;inset:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    iframe{display:block;width:100%;height:100%;border:0;background:#064e3b}
+    #wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;background:#064e3b;z-index:-1}
+  </style>
+</head>
+<body>
+  <main id="app">
+    <div id="wait"><div><img src="./icons/icon-192.png" width="76" height="76" alt="Logo Madrasah-KU"><h2>Madrasah-KU</h2><p>Menghubungkan ke aplikasi madrasah…</p></div></div>
+    <iframe title="Aplikasi Madrasah-KU" src="https://script.google.com/macros/s/AKfycbz4c9FLuoGIvWfojyI0tDRE0sc7OXLh4x525e0cvis7we0UFY19hyRsB83nWnV4fZIRJg/exec" allow="geolocation; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+  </script>
+</body>
+</html>

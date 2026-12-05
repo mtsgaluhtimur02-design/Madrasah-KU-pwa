@@ -1,0 +1,27 @@
+PAKET PWA MADRASAH-KU — MTs AL ITTIHADIYAH 02
+
+ISI PAKET
+- index.html: launcher PWA yang menampilkan Web App Google Apps Script.
+- manifest.webmanifest: identitas, ikon, dan mode standalone.
+- sw.js: cache shell launcher; aplikasi dan database tetap memerlukan internet.
+- icons/: logo resmi dari kode aplikasi, ukuran 192 dan 512 px.
+
+PENTING
+Paket ini tidak mengubah Code.gs, index.html aplikasi utama, deployment, atau database Spreadsheet.
+Launcher memuat URL Apps Script yang diberikan di dalam iframe. Izin geolocation diteruskan ke iframe. Uji absensi GPS, login, upload file, dan seluruh menu di HP setelah dipasang. Jika browser/Apps Script menolak izin GPS atau proses tertentu di dalam iframe, gunakan URL Apps Script langsung sebagai alternatif; jangan hapus deployment lama.
+
+CARA PUBLIKASI GRATIS DENGAN GITHUB PAGES
+1. Masuk ke https://github.com dan buat repository baru bernama madrasahku-pwa.
+2. Pilih Public. Buat repository.
+3. Upload semua isi folder paket ini (bukan folder induknya): index.html, manifest.webmanifest, sw.js, dan folder icons.
+4. Buka Settings > Pages.
+5. Pada Build and deployment, pilih Deploy from a branch.
+6. Branch: main, folder: /(root), lalu Save.
+7. Tunggu sampai GitHub Pages memberikan alamat HTTPS, biasanya https://USERNAME.github.io/madrasahku-pwa/.
+8. Buka alamat itu dari Chrome Android. Pilih menu ⋮ > Instal aplikasi / Tambahkan ke layar utama.
+9. Ikon Madrasah-KU akan tampil. Buka dan uji login serta absensi GPS.
+
+CATATAN
+- GitHub Pages harus menggunakan HTTPS agar memenuhi syarat instalasi PWA.
+- PWA ini bukan aplikasi Android APK dan tidak membuat aplikasi bekerja offline. Data dan fitur tetap diproses oleh Google Apps Script.
+- Jangan ubah URL Apps Script pada index.html kecuali deployment Web App memang diganti.
