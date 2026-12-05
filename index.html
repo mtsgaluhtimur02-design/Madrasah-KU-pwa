@@ -1,28 +1,199 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
   <meta name="theme-color" content="#064e3b">
   <meta name="application-name" content="Madrasah-KU">
+
+  <title>Madrasah-KU - MTs Al Ittihadiyah 02</title>
+
+  <meta name="description" content="Aplikasi layanan MTs Al Ittihadiyah 02">
+
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <title>Madrasah-KU</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
   <style>
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#064e3b;overflow:hidden;font-family:system-ui,sans-serif}
-    #app{position:fixed;inset:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-    iframe{display:block;width:100%;height:100%;border:0;background:#064e3b}
-    #wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;background:#064e3b;z-index:-1}
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #064e3b;
+      font-family: system-ui, Arial, sans-serif;
+    }
+
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #064e3b;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #064e3b;
+    }
+
+    #wait {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: white;
+      background: #064e3b;
+      transition: opacity .3s ease;
+    }
+
+    #wait img {
+      width: 85px;
+      height: 85px;
+      object-fit: contain;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    #wait h2 {
+      margin: 0 0 8px;
+      color: #facc15;
+      font-size: 22px;
+    }
+
+    #wait p {
+      margin: 0;
+      font-size: 14px;
+      opacity: .85;
+    }
+
+    .loader {
+      width: 35px;
+      height: 35px;
+      margin-top: 22px;
+      border: 4px solid rgba(255,255,255,.25);
+      border-top-color: #facc15;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    #installBtn {
+      position: fixed;
+      z-index: 20;
+      right: 14px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      border: 0;
+      border-radius: 30px;
+      padding: 12px 18px;
+      color: #064e3b;
+      background: #facc15;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.2);
+      display: none;
+      cursor: pointer;
+    }
   </style>
 </head>
+
 <body>
+
   <main id="app">
-    <div id="wait"><div><img src="./icons/icon-192.png" width="76" height="76" alt="Logo Madrasah-KU"><h2>Madrasah-KU</h2><p>Menghubungkan ke aplikasi madrasah…</p></div></div>
-    <iframe title="Aplikasi Madrasah-KU" src="https://script.google.com/macros/s/AKfycbz4c9FLuoGIvWfojyI0tDRE0sc7OXLh4x525e0cvis7we0UFY19hyRsB83nWnV4fZIRJg/exec" allow="geolocation; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+
+    <div id="wait">
+      <img src="./icon-192.png" alt="Logo Madrasah-KU">
+      <h2>MADRASAH-KU</h2>
+      <p>MTs AL ITTIHADIYAH 02</p>
+      <p>Menghubungkan ke aplikasi madrasah...</p>
+      <div class="loader"></div>
+    </div>
+
+    <iframe
+      id="madrasahFrame"
+      title="Aplikasi Madrasah-KU"
+      src="https://script.google.com/macros/s/AKfycbz4c9FLuoGIvWfojyI0tDRE0sc7OXLh4x525e0cvis7we0UFY19hyRsB83nWnV4fZIRJg/exec"
+      allow="geolocation; fullscreen; clipboard-read; clipboard-write"
+      allowfullscreen>
+    </iframe>
+
   </main>
+
+  <button id="installBtn" type="button">
+    ⬇ Instal Madrasah-KU
+  </button>
+
   <script>
-    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+    // Hilangkan layar loading setelah aplikasi dimuat
+    const frame = document.getElementById("madrasahFrame");
+    const waitScreen = document.getElementById("wait");
+
+    frame.addEventListener("load", function () {
+      waitScreen.style.opacity = "0";
+
+      setTimeout(function () {
+        waitScreen.style.display = "none";
+      }, 350);
+    });
+
+    // Daftarkan Service Worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js", {
+          scope: "./"
+        }).catch(function (error) {
+          console.error("Service Worker gagal:", error);
+        });
+      });
+    }
+
+    // Fitur instalasi PWA
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.style.display = "block";
+    });
+
+    installBtn.addEventListener("click", async function () {
+      if (!deferredPrompt) return;
+
+      deferredPrompt.prompt();
+
+      const result = await deferredPrompt.userChoice;
+
+      if (result.outcome === "accepted") {
+        installBtn.style.display = "none";
+      }
+
+      deferredPrompt = null;
+    });
+
+    window.addEventListener("appinstalled", function () {
+      installBtn.style.display = "none";
+      deferredPrompt = null;
+    });
   </script>
+
 </body>
 </html>
